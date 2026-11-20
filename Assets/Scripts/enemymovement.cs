@@ -1,94 +1,65 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
-public class enemymovement : MonoBehaviour
-{/*
-    Rigidbody2D rb;
-    [Header("Настройки")]
-    public float movecpeed;
-    public float path;
-    public bool swich;
-    private int direction;
-    Vector2 startPos;
-    Vector2 movement;
+public class EnemyMovement : MonoBehaviour
+{
+    [Header("Settings")]
+    public float moveSpeed = 5f; // speed of patrolling
+    public float path = 3f; // path length
+
+
+    private Rigidbody2D rb;
+    public bool isVertical;
+    private int direction = 1;
+    private Vector2 startPos;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         startPos = transform.position;
-
     }
 
 
-    void Update()
+    void FixedUpdate()
     {
-        if(swich==true)
+        if (isVertical)
         {
-            rb.linearVelocity = new Vector2(0, direction * movecpeed);
+            rb.velocity = new Vector2(0, direction * moveSpeed);
             float traveledY = Mathf.Abs(transform.position.y - startPos.y);
-            if(traveledY>path)
+            if (traveledY > path)
             {
-                direction *= -1;
-                startPos = transform.position;
-
-
+                ChangeDirection();
             }
             SetRotation();
+        }
+        else
+        {
+            rb.velocity = new Vector2(direction * moveSpeed, 0);
+            float traveledX = Mathf.Abs(transform.position.x - startPos.x);
+            if (traveledX > path)
+            {
+                ChangeDirection();
+            }
+            SetRotation();
+        }
+    }
+    private void ChangeDirection()
+    {
+        direction *= -1;
+        startPos = transform.position;
+    }
 
+
+    private void SetRotation()
+    {
+        if (isVertical)
+        {
+            rb.rotation = direction > 0 ? 0f : 180f;
 
         }
         else
         {
-            rb.linearVelocity = new Vector2(direction * movecpeed,0);
-            float traveledX = Mathf.Abs(transform.position.x - startPos.x);
-            if (traveledX > path)
-            {
-                direction *= -1;
-                startPos = transform.position;
-
-
-            }
-            SetRotation();
+            rb.rotation = direction > 0 ? -90f : 90f;
         }
-        void SetRotation()
-        {
-            float angle = 0f;
-            if (!swich)
-            {
-                angle = direction > 0 ? 90f : -90f;
-
-            }
-            else {
-                angle = direction > 0 ? 180f : -180f;
-            }
-            rb.rotation = angle;
-        }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    }*/
+    }
 }
