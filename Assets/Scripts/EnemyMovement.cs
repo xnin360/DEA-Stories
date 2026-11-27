@@ -55,7 +55,6 @@ public class EnemyMovement : MonoBehaviour
         if (isVertical)
         {
             rb.rotation = direction > 0 ? 90f : -90f;
-
         }
         else
         {
