@@ -4,5 +4,11 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: "Assets/Scenes/\u0413\u041B\u0410\u0412\u041D\u041E\u0415 \u041C\u0415\u041D\u042E.unity"
+    guid: e41623d22a0a76f40aad15f98c84125f
+  - enabled: 1
+    path: Assets/Scenes/probnic 1.unity
+    guid: 6f2a911e38e90fd4f9dfa3fe9e0f7365
   m_configObjects: {}
