@@ -683,7 +683,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   currentHealth: 0
-  gameOverManager: {fileID: 0}
+  gameOverManager: {fileID: 639546776}
 --- !u!1 &135771098
 GameObject:
   m_ObjectHideFlags: 0
