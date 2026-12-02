@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d7952f18ade8e640a1a120174ea0daa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameSceneName: probnic 1
+  gameSceneName: MainScene
   settingsPanel: {fileID: 0}
 --- !u!4 &85856063
 Transform:
@@ -396,7 +396,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 20.7, y: -26.7}
+  m_AnchoredPosition: {x: -0.000011444, y: 31}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &897590907
