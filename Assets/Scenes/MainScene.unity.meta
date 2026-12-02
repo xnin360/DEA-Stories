@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Scenes/MainScene.unity.meta
 guid: cbc76be497eecfa499352224de457144
+========
+guid: 6f2a911e38e90fd4f9dfa3fe9e0f7365
+>>>>>>>> main-menu:Assets/Scenes/probnic 1.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 
