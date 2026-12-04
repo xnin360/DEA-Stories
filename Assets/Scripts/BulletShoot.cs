@@ -1,21 +1,49 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Transactions;
 using UnityEngine;
 
 public class BulletShoot : MonoBehaviour
 {
     [SerializeField] private int damage = 10;
+
+    private GameObject _shooter;
+
+    public void SetShooter(GameObject shooter)
+    {
+        _shooter = shooter;
+    }
+
     private void OnBecameInvisible()
     {
         Destroy(gameObject);
     }
-    private void OnTriggerEnter2D(UnityEngine.Collider2D other)
+
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.TryGetComponent<Enemy>(out var enemy))
+        if (other.gameObject == _shooter) return;
+
+        PlayerHealth2D playerHealth = other.GetComponentInParent<PlayerHealth2D>();
+        Enemy enemyHealth = other.GetComponentInParent<Enemy>();
+
+        bool hitSomething = false;
+
+        if (playerHealth != null)
         {
-            enemy.TakeDamage(damage);
+            playerHealth.TakeDamage(damage);
+            hitSomething = true;
         }
-        Destroy(gameObject);
+        else if (enemyHealth != null)
+        {
+            enemyHealth.TakeDamage(damage);
+            hitSomething = true;
+        }
+
+        if (other.CompareTag("Wall"))
+        {
+            hitSomething = true;
+        }
+
+        if (hitSomething)
+        {
+            Destroy(gameObject);
+        }
     }
 }

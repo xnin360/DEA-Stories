@@ -69,7 +69,6 @@ public class EnemyAI : MonoBehaviour
         transform.rotation = Quaternion.Euler(0, 0, angle);
     }
 
-    // стрельба — точно как у вас в PlayerShoot
     void Shoot()
     {
         if (_bullet == null || firePoint == null) return;

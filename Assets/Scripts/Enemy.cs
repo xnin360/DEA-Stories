@@ -6,7 +6,6 @@ public class Enemy : MonoBehaviour
 {
     [Header("Характеристики")]
     [SerializeField] private int health = 100;
-    [SerializeField] private int damage = 10;
 
     [Header("Индикатор урона")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -16,7 +15,7 @@ public class Enemy : MonoBehaviour
     private Color originalColor;
     private Coroutine flashCoroutine;
 
-    private void Awake()
+    private void Awake()    
     {
         if (spriteRenderer == null)
             spriteRenderer = GetComponent<SpriteRenderer>();

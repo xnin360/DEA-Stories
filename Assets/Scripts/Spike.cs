@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
-public class Spike2D : MonoBehaviour
+public class Spike : MonoBehaviour
 {
     [SerializeField] private float damageAmount = 10f;
     [SerializeField] private float damageCooldown = 1f;
