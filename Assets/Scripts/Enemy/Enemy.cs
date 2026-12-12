@@ -45,6 +45,7 @@ public class Enemy : MonoBehaviour
 
     private void Die()
     {
+        LevelManager.Instance?.OnEnemyKilled();
         Destroy(gameObject);
     }
 }
