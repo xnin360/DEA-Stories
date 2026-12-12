@@ -5,12 +5,12 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public Rigidbody2D rb;
-    public float moveSpeed = 5f;
+    [SerializeField] private float moveSpeed = 5f;
+
     public InputAction playerControls;
-
+    private Rigidbody2D rb;
     Vector2 moveDirection = Vector2.zero;
-
+    private float _targetAngle;
 
     private void OnEnable()
     {
@@ -29,13 +29,13 @@ public class PlayerMovement : MonoBehaviour
     {
         moveDirection = playerControls.ReadValue<Vector2>();
         Vector2 mousePosition = Mouse.current.position.ReadValue();
-        Vector2 worldPos  = Camera.main.ScreenToWorldPoint(mousePosition);
-        Vector2 lookDir = (Vector2)worldPos - rb.position;
-        float angle = Mathf.Atan2(lookDir.y, lookDir.x) * Mathf.Rad2Deg;
-        rb.rotation = angle;
+        Vector2 worldPos = Camera.main.ScreenToWorldPoint(mousePosition);
+        Vector2 lookDir = worldPos - rb.position;
+        _targetAngle = Mathf.Atan2(lookDir.y, lookDir.x) * Mathf.Rad2Deg;
     }
     private void FixedUpdate()
     {
-        rb.velocity = new Vector2(moveDirection.x * moveSpeed, moveDirection.y * moveSpeed);
+        rb.velocity = moveDirection.normalized * moveSpeed;
+        rb.MoveRotation(_targetAngle);
     }
 }

@@ -9,7 +9,11 @@ public class EnemyVision : MonoBehaviour
 
     public bool CanSeePlayer { get; private set; }
 
-    void Update()
+    private void Start()
+    {
+        player = PlayerHealth.InstanceTransform;
+    }
+    private void Update()
     {
         CanSeePlayer = false;
         if (player == null) return;

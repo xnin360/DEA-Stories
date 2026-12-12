@@ -5,7 +5,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [Header("Характеристики")]
-    [SerializeField] private int health = 100;
+    [SerializeField] private int health = 150;
 
     [Header("Индикатор урона")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -45,6 +45,7 @@ public class Enemy : MonoBehaviour
 
     private void Die()
     {
+        LevelManager.Instance?.OnEnemyKilled();
         Destroy(gameObject);
     }
 }

@@ -12,7 +12,7 @@ public class Medkit2D : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        PlayerHealth2D health = other.GetComponentInParent<PlayerHealth2D>();
+        PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
         if (health == null) return;
         if (health.currentHealth >= health.maxHealth) return;
         health.Heal(healAmount);
