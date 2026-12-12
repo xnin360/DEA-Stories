@@ -3,6 +3,7 @@ using UnityEngine;
 public class BulletShoot : MonoBehaviour
 {
     [SerializeField] private int damage = 10;
+    [SerializeField] private LayerMask wallLayer;
 
     private GameObject _shooter;
 
@@ -18,9 +19,9 @@ public class BulletShoot : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject == _shooter) return;
+        if (_shooter != null && (other.gameObject == _shooter || other.transform.IsChildOf(_shooter.transform))) return;
 
-        PlayerHealth2D playerHealth = other.GetComponentInParent<PlayerHealth2D>();
+        PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
         Enemy enemyHealth = other.GetComponentInParent<Enemy>();
 
         bool hitSomething = false;
@@ -36,7 +37,7 @@ public class BulletShoot : MonoBehaviour
             hitSomething = true;
         }
 
-        if (other.CompareTag("Wall"))
+        if (((1 << other.gameObject.layer) & wallLayer) != 0)
         {
             hitSomething = true;
         }

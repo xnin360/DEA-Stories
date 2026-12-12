@@ -1,10 +1,25 @@
 using UnityEngine;
 
-public class PlayerHealth2D : MonoBehaviour
+public class PlayerHealth : MonoBehaviour
 {
     public float maxHealth = 100f;
     public float currentHealth;
     public HealthBar healthBar;
+
+    public static Transform InstanceTransform { get; private set;  }
+
+    private void Awake()
+    {
+        InstanceTransform = transform;
+    }
+
+    private void OnDestroy()
+    {
+        if (InstanceTransform == transform)
+        {
+            InstanceTransform = null;
+        }
+    }
 
     [SerializeField] private GameOverManager gameOverManager;
 
@@ -41,4 +56,6 @@ public class PlayerHealth2D : MonoBehaviour
             
         healthBar.UpdateHealthBar(currentHealth, maxHealth);
     }
+
+
 }

@@ -16,7 +16,7 @@ public class Spike : MonoBehaviour
     {
         if (Time.time < nextDamageTime) return;
 
-        PlayerHealth2D health = other.GetComponentInParent<PlayerHealth2D>();
+        PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
 
         if (health != null)
         {

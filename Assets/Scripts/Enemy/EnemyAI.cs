@@ -1,23 +1,22 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
 {
     [Header("Патруль")]
     public Transform[] patrolPoints;
-    public float patrolSpeed = 2f;
-    public float rotateSpeed = 180f;
+    public float patrolSpeed = 5f;
+    public float rotateSpeed = 270f;
 
     [Header("Стрельба (как у игрока)")]
     [SerializeField] private GameObject _bullet;
     [SerializeField] private GameObject firePoint;
-    public float fireRate = 0.5f;
-    public float bulletSpeed = 2.0f;
+    public float fireRate = 0.2f;
+    public float bulletSpeed = 10f;
 
     private float _canFire;
     private int _patrolIndex = 0;
     private EnemyVision _vision;
+    private bool _isTurning = false;
 
     void Start()
     {
@@ -33,7 +32,12 @@ public class EnemyAI : MonoBehaviour
         }
         else
         {
-            Patrol();
+            // Сначала враг идет до точки патрулирования, потом останавливается
+            // После чего поворачивается в обратную сторону и повторяет цикл заново
+            if (_isTurning)
+                RotateBack();
+            else
+                Patrol();
         }
     }
 
@@ -42,15 +46,15 @@ public class EnemyAI : MonoBehaviour
         if (patrolPoints == null || patrolPoints.Length == 0) return;
 
         Transform target = patrolPoints[_patrolIndex];
-        Vector2 dir = target.position - transform.position;
 
         transform.position = Vector2.MoveTowards(
             transform.position, target.position, patrolSpeed * Time.deltaTime);
 
-        RotateTowards(dir);
-
         if (Vector2.Distance(transform.position, target.position) < 0.1f)
+        {
             _patrolIndex = (_patrolIndex + 1) % patrolPoints.Length;
+            _isTurning = true;
+        }
     }
 
     void LookAtPlayer()
@@ -62,11 +66,20 @@ public class EnemyAI : MonoBehaviour
 
     void RotateTowards(Vector2 dir)
     {
-        if (dir.sqrMagnitude < 0.001f) return;
+        if (dir.sqrMagnitude < 0.001f)
+        {
+            _isTurning = false;
+            return;
+        }
         float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         float angle = Mathf.MoveTowardsAngle(
             transform.eulerAngles.z, targetAngle, rotateSpeed * Time.deltaTime);
         transform.rotation = Quaternion.Euler(0, 0, angle);
+
+        if (Mathf.Abs(Mathf.DeltaAngle(angle, targetAngle)) < 1f)
+        {
+            _isTurning = false;
+        }
     }
 
     void Shoot()
@@ -79,5 +92,12 @@ public class EnemyAI : MonoBehaviour
             Quaternion.Euler(0, 0, angle)).GetComponent<Rigidbody2D>();
         rb.AddForce(firePoint.transform.right * bulletSpeed, ForceMode2D.Impulse);
         _canFire = Time.time + fireRate;
+    }
+    void RotateBack()
+    {
+        if (patrolPoints == null || patrolPoints.Length == 0) return;
+        Vector2 dir = patrolPoints[_patrolIndex].position - transform.position;
+        RotateTowards(dir);
+
     }
 }
