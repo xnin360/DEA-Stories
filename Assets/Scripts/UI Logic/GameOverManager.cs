@@ -5,21 +5,22 @@ public class GameOverManager : MonoBehaviour
 {
     [Header("UI")]
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject healthBar;
+    [SerializeField] private GameObject counter;
+
 
     [Header("Настройки сцены")]
     [Tooltip("Точное название сцены главного меню для кнопки 'В меню'")]
     [SerializeField] private string mainMenuSceneName = "MainMenu"; // Название по умолчанию
 
-    // Этот метод мы вызовем, когда игрок умрёт
     public void ShowGameOver()
     {
-        // 1. Показываем панель
         gameOverPanel.SetActive(true);
+        healthBar.SetActive(false);
+        counter.SetActive(false);
 
-        // 2. Останавливаем время в игре (ставим на паузу)
         Time.timeScale = 0f;
 
-        // 3. Возвращаем курсор мыши (актуально для 3D игр)
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
     }
