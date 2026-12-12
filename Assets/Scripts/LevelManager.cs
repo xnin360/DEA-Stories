@@ -14,6 +14,9 @@ public class LevelManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        QualitySettings.vSyncCount = 0;
+
+        Application.targetFrameRate = 120;
     }
 
     private void Start()

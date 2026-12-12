@@ -301,6 +301,7 @@ GameObject:
   - component: {fileID: 62977569}
   - component: {fileID: 62977570}
   - component: {fileID: 62977571}
+  - component: {fileID: 62977572}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -331,10 +332,10 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 0
 --- !u!212 &62977566
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -415,7 +416,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1edac7f71cace84782356e8d853d8f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rb: {fileID: 0}
   moveSpeed: 5
   playerControls:
     m_Name: Player Controls
@@ -482,6 +482,7 @@ MonoBehaviour:
   firePoint: {fileID: 1848294685}
   fireRate: 0.15
   bulletSpeed: 15
+  shootSound: {fileID: 8300000, guid: ab0d2ca24cc227c45aa791e9d144f6f4, type: 3}
 --- !u!61 &62977570
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -543,6 +544,102 @@ MonoBehaviour:
   currentHealth: 0
   healthBar: {fileID: 859729023}
   gameOverManager: {fileID: 639546776}
+--- !u!82 &62977572
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62977563}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &172295607
 GameObject:
   m_ObjectHideFlags: 0
@@ -1165,8 +1262,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 62977567}
   offsetMultiplier: 0.2
-  speed: 5
   maxDistance: 3
+  smoothTime: 0.12
 --- !u!20 &519420031
 Camera:
   m_ObjectHideFlags: 0
@@ -1801,7 +1898,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3835388231107934005, guid: cc2cbad061f658d468ac2b316aa6c1c8, type: 3}
       propertyPath: bulletSpeed
-      value: 10
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3835388231107934005, guid: cc2cbad061f658d468ac2b316aa6c1c8, type: 3}
       propertyPath: patrolPoints.Array.size
@@ -2525,7 +2622,7 @@ GameObject:
   - component: {fileID: 1095529358}
   - component: {fileID: 1095529359}
   - component: {fileID: 1095529360}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: FinishWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}

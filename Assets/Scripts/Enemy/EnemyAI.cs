@@ -12,6 +12,9 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private GameObject firePoint;
     public float fireRate = 0.2f;
     public float bulletSpeed = 10f;
+    [Header("Звук")]
+    [SerializeField] private AudioClip shootSound;
+    private AudioSource _audioSource;
 
     private float _canFire;
     private int _patrolIndex = 0;
@@ -21,6 +24,7 @@ public class EnemyAI : MonoBehaviour
     void Start()
     {
         _vision = GetComponent<EnemyVision>();
+        _audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -85,9 +89,15 @@ public class EnemyAI : MonoBehaviour
     void Shoot()
     {
         if (_bullet == null || firePoint == null) return;
+        
         if (Time.time <= _canFire) return;
 
         float angle = firePoint.transform.eulerAngles.z;
+        if (_audioSource != null && shootSound != null)
+        {
+            _audioSource.pitch = Random.Range(0.95f, 1.05f);
+            _audioSource.PlayOneShot(shootSound);
+        }
         Rigidbody2D rb = Instantiate(_bullet, firePoint.transform.position,
             Quaternion.Euler(0, 0, angle)).GetComponent<Rigidbody2D>();
         rb.AddForce(firePoint.transform.right * bulletSpeed, ForceMode2D.Impulse);
